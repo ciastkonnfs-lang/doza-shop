@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DOZA SHOP — Liquidy</title>
+  <style>
+    :root {
+      --bg-main: #070d16;
+      --bg-card: #0d192b;
+      --bg-card-2: #102038;
+      --btn-dark: #14243b;
+      --btn-dark-hover: #1b304e;
+      --accent: #7cc4eb;
+      --accent-hover: #95d1f2;
+      --text-main: #eef5fc;
+      --text-muted: #8ea5c0;
+      --border: #1b3150;
+      --danger: #ff6b7a;
+      --success: #4fd1a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 13, 22, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      background: var(--btn-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: var(--btn-dark-hover);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--btn-dark);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .info-panel {
+      margin: 12px 14px 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .info-panel strong {
+      color: var(--text-main);
+    }
+
+    .controls {
+      padding: 12px 14px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chips-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--btn-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #05101d;
+      border-color: var(--accent);
+    }
+
+    .banner {
+      margin: 10px 14px 4px;
+      background: linear-gradient(135deg, #102340 0%, #0b1627 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .banner-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+    }
+
+    .banner-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .banner-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .section-head {
+      padding: 14px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      padding: 0 14px 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card.sold-out {
+      opacity: 0.72;
+      border-color: #28364a;
+    }
+
+    .bottle-box {
+      height: 76px;
+      border-radius: 10px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(7, 13, 22, 0.9);
+      color: var(--success);
+      border: 1px solid rgba(79, 209, 165, 0.35);
+    }
+
+    .stock-badge.zero {
+      color: var(--danger);
+      border-color: rgba(255, 107, 122, 0.45);
+    }
+
+    .flavor-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .flavor-specs {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .price-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stock-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #05101d;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #1c2c42;
+      color: #6b819c;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--btn-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--btn-dark-hover);
+    }
+
+    .btn-danger {
+      background: rgba(255, 107, 122, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(255, 107, 122, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-list {
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--btn-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 8px;
+    }
+
+    .qty-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: none;
+      font-size: 16px;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .summary-box {
+      margin: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .summary-total {
+      font-size: 17px;
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .panel {
+      margin: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .admin-row {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toast {
+      margin: 10px 14px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(124, 196, 235, 0.14);
+      border: 1px solid rgba(124, 196, 235, 0.4);
+      color: var(--text-main);
+    }
+
+    .toast.err {
+      background: rgba(255, 107, 122, 0.15);
+      border-color: rgba(255, 107, 122, 0.45);
+      color: #ffd5da;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(7, 13, 22, 0.98);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 25;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(124, 196, 235, 0.08);
+    }
+
+    .badge-count {
+      background: var(--accent);
+      color: #05101d;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+
+  <script>
+    const STORAGE_KEY = "doza_shop_state_v2";
+
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", name: "Apple Peach", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p2", name: "Blackberry Lemon", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p3", name: "Blue Razz Ice", price: 50, stock: 2, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p4", name: "Blue Razz Lemonade", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p5", name: "Blueberry Sour Raspberry", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p6", name: "Cherry Lemon Peach", price: 50, stock: 2, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p7", name: "Fizzy Cherry", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p8", name: "Grape Cherry", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p9", name: "Lemon Lime", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p10", name: "Peach Ice", price: 50, stock: 2, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p11", name: "Pineapple Ice", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p12", name: "Pink Lemonade", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p13", name: "Sour Apple", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p14", name: "Strawberry Cherry Lemon", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p15", name: "Strawberry Kiwi", price: 50, stock: 1, volume: "30 ml", strength: "50 mg soli" },
+      { id: "p16", name: "Strawberry Razz Lemonade", price: 50, stock: 2, volume: "30 ml", strength: "50 mg soli" }
+    ];
+
+    const STAFF_ACCOUNTS = [
+      { email: "admin1@dozashop.pl", password: ["Admin", "Doza", "1!"].join(""), name: "Obsługa 1", role: "admin" },
+      { email: "admin2@dozashop.pl", password: ["Admin", "Doza", "2!"].join(""), name: "Obsługa 2", role: "admin" }
+    ];
+
+    const DEFAULT_SHOP_INFO = {
+      name: "DOZA SHOP",
+      bannerTitle: "DOZA SHOP — LIQUIDY",
+      bannerDesc: "Cena 50 zł • Butelka 30 ml • Moc 50 mg soli. Gdy stan spadnie do 0 szt., smak jest automatycznie blokowany.",
+      about: "Sklep z liquidami DOZA SHOP. Każda butelka ma pojemność 30 ml i moc 50 mg soli.",
+      contact: "Kontakt i potwierdzenia zamówień w wiadomości na Telegramie."
+    };
+
+    function createInitialState() {
+      return {
+        tab: "start",
+        search: "",
+        showInfo: false,
+        products: DEFAULT_PRODUCTS.map(p => ({ ...p })),
+        cart: [],
+        users: [],
+        currentUserEmail: null,
+        orders: [],
+        shopInfo: { ...DEFAULT_SHOP_INFO },
+        toast: null
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        return {
+          ...base,
+          ...parsed,
+          products: Array.isArray(parsed.products) ? parsed.products : base.products,
+          cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+          users: Array.isArray(parsed.users) ? parsed.users : [],
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          shopInfo: { ...base.shopInfo, ...(parsed.shopInfo || {}) },
+          toast: null
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      const toSave = {
+        products: state.products,
+        cart: state.cart,
+        users: state.users,
+        currentUserEmail: state.currentUserEmail,
+        orders: state.orders,
+        shopInfo: state.shopInfo
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {}
+    }
+
+    function setToast(message, isErr = false) {
+      state.toast = { message, isErr };
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUserEmail) return null;
+      const emailLower = state.currentUserEmail.toLowerCase();
+      const staff = STAFF_ACCOUNTS.find(u => u.email.toLowerCase() === emailLower);
+      if (staff) return staff;
+      return state.users.find(u => u.email.toLowerCase() === emailLower) || null;
+    }
+
+    function isAdmin() {
+      const user = getCurrentUser();
+      return !!(user && user.role === "admin");
+    }
+
+    function sanitizeCart() {
+      const nextCart = [];
+      for (const item of state.cart) {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (!prod) continue;
+        const maxStock = Math.max(0, Number(prod.stock) || 0);
+        if (maxStock <= 0) continue;
+        const validQty = Math.min(Math.max(1, Number(item.qty) || 1), maxStock);
+        nextCart.push({ productId: prod.id, qty: validQty });
+      }
+      state.cart = nextCart;
+    }
+
+    function addToCart(productId) {
+      sanitizeCart();
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      const stock = Math.max(0, Number(prod.stock) || 0);
+      if (stock <= 0) {
+        setToast(`"${prod.name}" jest wyprzedany (0 szt.) — nie można dodać do koszyka.`, true);
+        render();
+        return;
+      }
+      const existing = state.cart.find(c => c.productId === productId);
+      const currentQty = existing ? existing.qty : 0;
+      if (currentQty + 1 > stock) {
+        setToast(`Dostępne tylko ${stock} szt. smaku "${prod.name}".`, true);
+        render();
+        return;
+      }
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId, qty: 1 });
+      }
+      setToast(`Dodano "${prod.name}" do koszyka.`);
+      saveState();
+      render();
+    }
+
+    function changeCartQty(productId, delta) {
+      sanitizeCart();
+      const prod = state.products.find(p => p.id === productId);
+      const stock = prod ? Math.max(0, Number(prod.stock) || 0) : 0;
+      if (stock <= 0) {
+        state.cart = state.cart.filter(c => c.productId !== productId);
+        saveState();
+        render();
+        return;
+      }
+      const existing = state.cart.find(c => c.productId === productId);
+      if (!existing) return;
+      const nextQty = existing.qty + delta;
+      if (nextQty <= 0) {
+        state.cart = state.cart.filter(c => c.productId !== productId);
+      } else if (nextQty > stock) {
+        existing.qty = stock;
+        setToast(`Maksymalnie dostępne: ${stock} szt.`, true);
+      } else {
+        existing.qty = nextQty;
+      }
+      saveState();
+      render();
+    }
+
+    function placeOrder() {
+      sanitizeCart();
+      if (state.cart.length === 0) {
+        setToast("Koszyk jest pusty lub wybrane smaki mają 0 szt.", true);
+        render();
+        return;
+      }
+      let total = 0;
+      const itemsSummary = [];
+      for (const item of state.cart) {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (!prod || prod.stock < item.qty) {
+          setToast("Stan magazynowy uległ zmianie. Sprawdź koszyk.", true);
+          render();
+          return;
+        }
+        prod.stock = Math.max(0, Number(prod.stock) - item.qty);
+        total += prod.price * item.qty;
+        itemsSummary.push(`${prod.name} x${item.qty} (${prod.price * item.qty} zł)`);
+      }
+      const user = getCurrentUser();
+      state.orders.unshift({
+        id: "ORD-" + Date.now().toString().slice(-6),
+        date: new Date().toLocaleString("pl-PL"),
+        customer: user ? `${user.name} (${user.email})` : "Gość",
+        items: itemsSummary,
+        total
+      });
+      state.cart = [];
+      sanitizeCart();
+      setToast(`Zamówienie przyjęte! Razem: ${total} zł.`);
+      saveState();
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      sanitizeCart();
+      const user = getCurrentUser();
+      const admin = isAdmin();
+      const totalCartItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+
+      let html = `
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="icon-btn" data-action="toggle-info" title="Informacje o sklepie">i</button>
+            <div class="brand-title">${escapeHtml(state.shopInfo.name)}</div>
+          </div>
+          <div class="topbar-right">
+            <span class="role-pill">${user ? (admin ? "OBSŁUGA" : "KONTO") : "GOŚĆ"}</span>
+          </div>
+        </header>
+      `;
+
+      if (state.showInfo) {
+        html += `
+          <div class="info-panel">
+            <div><strong>${escapeHtml(state.shopInfo.name)}</strong> — ${escapeHtml(state.shopInfo.about)}</div>
+            <div style="margin-top:6px;">${escapeHtml(state.shopInfo.contact)}</div>
+          </div>
+        `;
+      }
+
+      if (state.toast) {
+        html += `<div class="toast ${state.toast.isErr ? "err" : ""}">${escapeHtml(state.toast.message)}</div>`;
+        state.toast = null;
+      }
+
+      if (state.tab === "start") {
+        const q = state.search.trim().toLowerCase();
+        const filtered = state.products.filter(p => !q || p.name.toLowerCase().includes(q));
+
+        html += `
+          <div class="controls">
+            <input type="text" class="search-input" data-role="search" value="${escapeHtml(state.search)}" placeholder="Szukaj smaku liquidu..." />
+            <div class="chips-row">
+              <button type="button" class="chip active">Liquidy</button>
+            </div>
+          </div>
+
+          <section class="banner">
+            <span class="banner-tag">30 ml • 50 mg soli</span>
+            <h1 class="banner-title">${escapeHtml(state.shopInfo.bannerTitle)}</h1>
+            <p class="banner-desc">${escapeHtml(state.shopInfo.bannerDesc)}</p>
+          </section>
+
+          <div class="section-head">
+            <h2 class="section-title">Liquidy</h2>
+            <span class="section-sub">${filtered.length} smaków</span>
+          </div>
+
+          <div class="grid">
+        `;
+
+        if (filtered.length === 0) {
+          html += `<p class="muted" style="grid-column:1/-1;padding:10px 4px;">Brak smaków pasujących do wyszukiwania.</p>`;
+        } else {
+          for (const p of filtered) {
+            const stock = Math.max(0, Number(p.stock) || 0);
+            const soldOut = stock <= 0;
+            html += `
+              <article class="card ${soldOut ? "sold-out" : ""}">
+                <div>
+                  <div class="bottle-box">
+                    <span>${escapeHtml(p.volume || "30 ml")}</span>
+                    <span class="stock-badge ${soldOut ? "zero" : ""}">${soldOut ? "0 szt. • Brak" : stock + " szt."}</span>
+                  </div>
+                  <h3 class="flavor-name" style="margin-top:8px;">${escapeHtml(p.name)}</h3>
+                  <div class="flavor-specs">${escapeHtml(p.volume || "30 ml")} • ${escapeHtml(p.strength || "50 mg soli")}</div>
+                </div>
+                <div>
+                  <div class="price-row" style="margin-bottom:8px;">
+                    <span class="price-val">${Number(p.price)} zł</span>
+                    <span class="stock-text">${soldOut ? "Niedostępny" : "Dostępne: " + stock + " szt."}</span>
+                  </div>
+                  <button type="button" class="btn-primary" data-add-id="${escapeHtml(p.id)}" ${soldOut ? "disabled" : ""}>
+                    ${soldOut ? "Niedostępne (0 szt.)" : "Dodaj do koszyka"}
+                  </button>
+                </div>
+              </article>
+            `;
+          }
+        }
+
+        html += `</div>`;
+      } else if (state.tab === "cart") {
+        html += `
+          <div class="section-head">
+            <h2 class="section-title">Koszyk</h2>
+            <span class="section-sub">${totalCartItems} szt.</span>
+          </div>
+        `;
+
+        if (state.cart.length === 0) {
+          html += `
+            <div class="panel">
+              <p class="muted" style="margin:0;">Twój koszyk jest pusty lub wybrane smaki mają 0 szt.</p>
+              <button type="button" class="btn-primary" data-go-tab="start">Wróć do liquidów</button>
+            </div>
+          `;
+        } else {
+          let subtotal = 0;
+          html += `<div class="cart-list">`;
+          for (const item of state.cart) {
+            const prod = state.products.find(p => p.id === item.productId);
+            if (!prod) continue;
+            const stock = Math.max(0, Number(prod.stock) || 0);
+            const lineTotal = prod.price * item.qty;
+            subtotal += lineTotal;
+            html += `
+              <div class="cart-item">
+                <div>
+                  <div class="flavor-name">${escapeHtml(prod.name)}</div>
+                  <div class="flavor-specs">${escapeHtml(prod.volume || "30 ml")} • ${escapeHtml(prod.strength || "50 mg soli")} • ${prod.price} zł / szt.</div>
+                  <div class="stock-text" style="margin-top:3px;">Stan: ${stock} szt.</div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                  <div class="qty-box">
+                    <button type="button" class="qty-btn" data-qty-id="${escapeHtml(prod.id)}" data-delta="-1">−</button>
+                    <span style="font-weight:800;font-size:14px;">${item.qty}</span>
+                    <button type="button" class="qty-btn" data-qty-id="${escapeHtml(prod.id)}" data-delta="1" ${item.qty >= stock ? "disabled" : ""}>+</button>
+                  </div>
+                  <strong style="font-size:14px;">${lineTotal} zł</strong>
+                </div>
+              </div>
+            `;
+          }
+          html += `</div>`;
+
+          html += `
+            <div class="summary-box">
+              <div class="summary-line">
+                <span class="muted">Wartość produktów</span>
+                <span>${subtotal} zł</span>
+              </div>
+              <div class="summary-line summary-total">
+                <span>Razem do zapłaty</span>
+                <span>${subtotal} zł</span>
+              </div>
+              <button type="button" class="btn-primary" data-action="checkout">Zamów (${subtotal} zł)</button>
+            </div>
+          `;
+        }
+      } else if (state.tab === "profile") {
+        html += `
+          <div class="section-head">
+            <h2 class="section-title">Konto i profil</h2>
+          </div>
+        `;
+
+        if (user) {
+          html += `
+            <div class="panel">
+              <div><strong>Zalogowany:</strong> ${escapeHtml(user.name)}</div>
+              <div class="muted">E-mail: ${escapeHtml(user.email)}</div>
+              <div class="muted">Rola: ${admin ? "Obsługa" : "Klient"}</div>
+              <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" data-action="logout">Wyloguj się</button>
+                ${admin ? `<button type="button" class="btn-primary" style="width:auto;" data-go-tab="admin">Otwórz panel obsługi</button>` : ""}
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="panel">
+              <strong>Logowanie</strong>
+              <div>
+                <label class="field-label">E-mail</label>
+                <input type="email" id="loginEmail" class="input" placeholder="np. jan@email.pl" />
+              </div>
+              <div>
+                <label class="field-label">Hasło</label>
+                <input type="password" id="loginPassword" class="input" placeholder="Twoje hasło" />
+              </div>
+              <button type="button" class="btn-primary" data-action="login">Zaloguj się</button>
+            </div>
+
+            <div class="panel">
+              <strong>Utwórz nowe konto</strong>
+              <div>
+                <label class="field-label">Imię lub nick</label>
+                <input type="text" id="regName" class="input" placeholder="np. Jan" />
+              </div>
+              <div>
+                <label class="field-label">E-mail</label>
+                <input type="email" id="regEmail" class="input" placeholder="twoj@email.pl" />
+              </div>
+              <div>
+                <label class="field-label">Hasło</label>
+                <input type="password" id="regPassword" class="input" placeholder="Minimum 6 znaków" />
+              </div>
+              <button type="button" class="btn-secondary" data-action="register">Zarejestruj konto</button>
+            </div>
+          `;
+        }
+
+        html += `<div class="section-head"><h3 class="section-title">Zamówienia</h3></div>`;
+        if (state.orders.length === 0) {
+          html += `<div class="panel"><p class="muted" style="margin:0;">Brak złożonych zamówień.</p></div>`;
+        } else {
+          for (const ord of state.orders) {
+            html += `
+              <div class="panel">
+                <div style="display:flex;justify-content:space-between;">
+                  <strong>${escapeHtml(ord.id)}</strong>
+                  <strong>${ord.total} zł</strong>
+                </div>
+                <div class="muted">${escapeHtml(ord.date)} • ${escapeHtml(ord.customer)}</div>
+                <div style="font-size:13px;">${escapeHtml(ord.items.join(", "))}</div>
+              </div>
+            `;
+          }
+        }
+      } else if (state.tab === "admin") {
+        if (!admin) {
+          html += `
+            <div class="panel">
+              <strong>Brak dostępu</strong>
+              <p class="muted" style="margin:0;">Ten panel jest dostępny wyłącznie dla obsługi sklepu.</p>
+              <button type="button" class="btn-primary" data-go-tab="profile">Przejdź do profilu</button>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="section-head">
+              <h2 class="section-title">Panel obsługi</h2>
+              <span class="section-sub">30 ml • 50 mg soli</span>
+            </div>
+
+            <div class="panel">
+              <strong>Dodaj nowy smak liquidu</strong>
+              <div>
+                <label class="field-label">Nazwa smaku</label>
+                <input type="text" id="newFlavorName" class="input" placeholder="np. Mango Ice" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div>
+                  <label class="field-label">Cena (zł)</label>
+                  <input type="number" id="newFlavorPrice" class="input" value="50" min="0" />
+                </div>
+                <div>
+                  <label class="field-label">Ilość (szt.)</label>
+                  <input type="number" id="newFlavorStock" class="input" value="1" min="0" />
+                </div>
+              </div>
+              <button type="button" class="btn-primary" data-action="add-flavor">Dodaj smak (30 ml • 50 mg soli)</button>
+            </div>
+
+            <div class="panel">
+              <strong>Edycja cen i ilości (0 szt. = blokada zamówienia)</strong>
+          `;
+
+          for (const p of state.products) {
+            html += `
+              <div class="admin-row">
+                <div class="admin-row-top">
+                  <strong>${escapeHtml(p.name)}</strong>
+                  <button type="button" class="btn-danger" data-delete-id="${escapeHtml(p.id)}">Usuń</button>
+                </div>
+                <div class="admin-inputs">
+                  <div>
+                    <label class="field-label">Cena (zł)</label>
+                    <input type="number" class="input" data-price-input="${escapeHtml(p.id)}" value="${Number(p.price)}" min="0" />
+                  </div>
+                  <div>
+                    <label class="field-label">Ilość (szt.)</label>
+                    <input type="number" class="input" data-stock-input="${escapeHtml(p.id)}" value="${Number(p.stock)}" min="0" />
+                  </div>
+                  <button type="button" class="btn-secondary" style="margin-top:16px;" data-save-id="${escapeHtml(p.id)}">Zapisz</button>
+                </div>
+              </div>
+            `;
+          }
+
+          html += `</div>`;
+
+          html += `
+            <div class="panel">
+              <strong>Informacje o sklepie</strong>
+              <div>
+                <label class="field-label">Nazwa sklepu</label>
+                <input type="text" id="infoName" class="input" value="${escapeHtml(state.shopInfo.name)}" />
+              </div>
+              <div>
+                <label class="field-label">Tytuł banera</label>
+                <input type="text" id="infoBannerTitle" class="input" value="${escapeHtml(state.shopInfo.bannerTitle)}" />
+              </div>
+              <div>
+                <label class="field-label">Opis banera</label>
+                <textarea id="infoBannerDesc" class="textarea" rows="2">${escapeHtml(state.shopInfo.bannerDesc)}</textarea>
+              </div>
+              <div>
+                <label class="field-label">O sklepie</label>
+                <textarea id="infoAbout" class="textarea" rows="2">${escapeHtml(state.shopInfo.about)}</textarea>
+              </div>
+              <div>
+                <label class="field-label">Kontakt / zamówienia</label>
+                <input type="text" id="infoContact" class="input" value="${escapeHtml(state.shopInfo.contact)}" />
+              </div>
+              <button type="button" class="btn-primary" data-action="save-info">Zapisz informacje o sklepie</button>
+            </div>
+          `;
+        }
+      }
+
+      html += `
+        <nav class="bottom-nav">
+          <button type="button" class="nav-btn ${state.tab === "start" ? "active" : ""}" data-go-tab="start">
+            <span>Start</span>
+          </button>
+          <button type="button" class="nav-btn ${state.tab === "cart" ? "active" : ""}" data-go-tab="cart">
+            <span>Koszyk <span class="badge-count">${totalCartItems}</span></span>
+          </button>
+          <button type="button" class="nav-btn ${state.tab === "profile" ? "active" : ""}" data-go-tab="profile">
+            <span>Profil</span>
+          </button>
+          ${admin ? `
+            <button type="button" class="nav-btn ${state.tab === "admin" ? "active" : ""}" data-go-tab="admin">
+              <span>Panel</span>
+            </button>
+          ` : ""}
+        </nav>
+      `;
+
+      const root = document.getElementById("app");
+      root.innerHTML = html;
+
+      const searchEl = root.querySelector('[data-role="search"]');
+      if (searchEl && state.tab === "start") {
+        searchEl.focus();
+        const len = searchEl.value.length;
+        searchEl.setSelectionRange(len, len);
+      }
+    }
+
+    document.addEventListener("input", (e) => {
+      if (e.target && e.target.matches('[data-role="search"]')) {
+        state.search = e.target.value;
+        render();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("button");
+      if (!target) return;
+
+      if (target.dataset.goTab) {
+        state.tab = target.dataset.goTab;
+        render();
+        return;
+      }
+
+      if (target.dataset.action === "toggle-info") {
+        state.showInfo = !state.showInfo;
+        render();
+        return;
+      }
+
+      if (target.dataset.addId) {
+        addToCart(target.dataset.addId);
+        return;
+      }
+
+      if (target.dataset.qtyId) {
+        changeCartQty(target.dataset.qtyId, Number(target.dataset.delta));
+        return;
+      }
+
+      if (target.dataset.action === "checkout") {
+        placeOrder();
+        return;
+      }
+
+      if (target.dataset.action === "login") {
+        const emailVal = (document.getElementById("loginEmail")?.value || "").trim().toLowerCase();
+        const passVal = document.getElementById("loginPassword")?.value || "";
+        const allAccounts = [...STAFF_ACCOUNTS, ...state.users];
+        const found = allAccounts.find(u => u.email.toLowerCase() === emailVal && u.password === passVal);
+        if (!found) {
+          setToast("Nieprawidłowy e-mail lub hasło.", true);
+          render();
+          return;
+        }
+        state.currentUserEmail = found.email;
+        setToast(`Zalogowano jako ${found.name}.`);
+        saveState();
+        render();
+        return;
+      }
+
+      if (target.dataset.action === "register") {
+        const nameVal = (document.getElementById("regName")?.value || "").trim();
+        const emailVal = (document.getElementById("regEmail")?.value || "").trim().toLowerCase();
+        const passVal = document.getElementById("regPassword")?.value || "";
+        if (!nameVal || !emailVal || passVal.length < 6) {
+          setToast("Wpisz imię, poprawny e-mail oraz hasło (min. 6 znaków).", true);
+          render();
+          return;
+        }
+        const allAccounts = [...STAFF_ACCOUNTS, ...state.users];
+        if (allAccounts.some(u => u.email.toLowerCase() === emailVal)) {
+          setToast("Ten adres e-mail nie może być użyty do rejestracji.", true);
+          render();
+          return;
+        }
+        const newUser = { email: emailVal, password: passVal, name: nameVal, role: "user" };
+        state.users.push(newUser);
+        state.currentUserEmail = newUser.email;
+        setToast(`Utworzono konto dla ${nameVal}.`);
+        saveState();
+        render();
+        return;
+      }
+
+      if (target.dataset.action === "logout") {
+        state.currentUserEmail = null;
+        if (state.tab === "admin") state.tab = "profile";
+        setToast("Wylogowano.");
+        saveState();
+        render();
+        return;
+      }
+
+      if (target.dataset.action === "add-flavor") {
+        if (!isAdmin()) return;
+        const nameVal = (document.getElementById("newFlavorName")?.value || "").trim();
+        const priceVal = Math.max(0, Number(document.getElementById("newFlavorPrice")?.value ?? 50));
+        const stockVal = Math.max(0, Math.floor(Number(document.getElementById("newFlavorStock")?.value ?? 1)));
+        if (!nameVal) {
+          setToast("Podaj nazwę nowego smaku.", true);
+          render();
+          return;
+        }
+        state.products.unshift({
+          id: "p_" + Date.now(),
+          name: nameVal,
+          price: Number.isFinite(priceVal) ? priceVal : 50,
+          stock: Number.isFinite(stockVal) ? stockVal : 1,
+          volume: "30 ml",
+          strength: "50 mg soli"
+        });
+        setToast(`Dodano smak "${nameVal}" (30 ml • 50 mg soli).`);
+        saveState();
+        render();
+        return;
+      }
+
+      if (target.dataset.saveId) {
+        if (!isAdmin()) return;
+        const id = target.dataset.saveId;
+        const prod = state.products.find(p => p.id === id);
+        if (!prod) return;
+        const priceInput = document.querySelector(`[data-price-input="${id}"]`);
+        const stockInput = document.querySelector(`[data-stock-input="${id}"]`);
+        const nextPrice = Math.max(0, Number(priceInput?.value ?? prod.price));
+        const nextStock = Math.max(0, Math.floor(Number(stockInput?.value ?? prod.stock)));
+        prod.price = Number.isFinite(nextPrice) ? nextPrice : 50;
+        prod.stock = Number.isFinite(nextStock) ? nextStock : 0;
+        sanitizeCart();
+        setToast(
+          prod.stock === 0
+            ? `Zapisano "${prod.name}": 0 szt. — zamówienie zablokowane.`
+            : `Zapisano "${prod.name}": ${prod.price} zł, ${prod.stock} szt.`
+        );
+        saveState();
+        render();
+        return;
+      }
+
+      if (target.dataset.deleteId) {
+        if (!isAdmin()) return;
+        const id = target.dataset.deleteId;
+        state.products = state.products.filter(p => p.id !== id);
+        sanitizeCart();
+        setToast("Usunięto smak.");
+        saveState();
+        render();
+        return;
+      }
+
+      if (target.dataset.action === "save-info") {
+        if (!isAdmin()) return;
+        state.shopInfo.name = (document.getElementById("infoName")?.value || "DOZA SHOP").trim() || "DOZA SHOP";
+        state.shopInfo.bannerTitle = (document.getElementById("infoBannerTitle")?.value || "DOZA SHOP — LIQUIDY").trim();
+        state.shopInfo.bannerDesc = (document.getElementById("infoBannerDesc")?.value || "").trim();
+        state.shopInfo.about = (document.getElementById("infoAbout")?.value || "").trim();
+        state.shopInfo.contact = (document.getElementById("infoContact")?.value || "").trim();
+        setToast("Zapisano informacje o sklepie.");
+        saveState();
+        render();
+        return;
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
